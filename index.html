@@ -254,10 +254,12 @@ mainTabs.forEach(btn=>btn.addEventListener('click',()=>{
   const target=btn.dataset.tab;
   mainTabs.forEach(b=>b.classList.toggle('active',b===btn));
   mainPanels.forEach(panel=>panel.hidden=panel.dataset.main!==target);
-  if(target==='host-policy'){
-    document.querySelectorAll('.target-panel').forEach(panel=>panel.hidden=true);
-    document.querySelectorAll('.target-tab').forEach(b=>b.classList.remove('active'));
-  }
+
+  // Always close Host Policy target tables when switching main sections.
+  // This prevents Room Target Salary or S-Host tables appearing in the calculator.
+  document.querySelectorAll('.target-panel').forEach(panel=>panel.hidden=true);
+  document.querySelectorAll('.target-tab').forEach(b=>b.classList.remove('active'));
+
   window.scrollTo({top:0,behavior:'smooth'});
 }));
 // Host salary target buttons reveal only the selected table; clicking again closes it.
